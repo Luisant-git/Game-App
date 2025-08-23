@@ -1,0 +1,242 @@
+@import '../styles/colors.css';
+
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.dashboard-title {
+  color: var(--color-heading);
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.dashboard-subtitle {
+  color: var(--color-text);
+  font-size: 16px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.dashboard-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-primary) 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(1, 128, 181, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent, var(--color-heading));
+  border-radius: 16px 16px 0 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card.games {
+  --card-accent: var(--color-heading);
+}
+
+.stat-card.products {
+  --card-accent: #10B981;
+}
+
+.stat-card.users {
+  --card-accent: #F59E0B;
+}
+
+.stat-card.players {
+  --card-accent: #8B5CF6;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+  background: var(--card-accent, var(--color-heading));
+  color: white;
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--card-accent, var(--color-heading));
+  margin: 0 0 8px 0;
+  line-height: 1;
+}
+
+.stat-label {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.stat-description {
+  color: var(--color-text);
+  font-size: 14px;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.welcome-section {
+  background: var(--bg-light);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(1, 128, 181, 0.1);
+}
+
+.welcome-title {
+  color: var(--color-heading);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.welcome-text {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.quick-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  background-color: var(--color-heading);
+  color: var(--bg-primary);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.action-btn:hover {
+  background-color: #016A94;
+  transform: translateY(-1px);
+}
+
+.action-btn.secondary {
+  background-color: transparent;
+  color: var(--color-heading);
+  border: 2px solid var(--color-heading);
+}
+
+.action-btn.secondary:hover {
+  background-color: var(--color-heading);
+  color: var(--bg-primary);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 15px;
+  }
+  
+  .dashboard-title {
+    font-size: 28px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .stat-card {
+    padding: 20px;
+  }
+  
+  .stat-number {
+    font-size: 32px;
+  }
+  
+  .welcome-section {
+    padding: 24px;
+  }
+  
+  .welcome-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 425px) {
+  .dashboard-container {
+    padding: 10px;
+  }
+  
+  .dashboard-title {
+    font-size: 24px;
+  }
+  
+  .stat-card {
+    padding: 16px;
+  }
+  
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .stat-number {
+    font-size: 28px;
+  }
+  
+  .welcome-section {
+    padding: 20px;
+  }
+  
+  .quick-actions {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    text-align: center;
+  }
+}

@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -16,9 +10,74 @@ datasource db {
 model Admin {
   id       Int        @id  @default(autoincrement())
   name     String?
-  email    String
-  phone    String?
+  email    String     @unique
+  phone    String?    @unique
   password String 
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
+}
+
+enum GameType {
+  XO
+  FIND_NUMBER
+}
+
+model Game {
+  id       Int        @id  @default(autoincrement())
+  name     String
+  type     GameType
+  image    String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products Product[]
+}
+
+model Product {
+  id              Int      @id @default(autoincrement())
+  gameId          Int
+  image           String?
+  registerStart   DateTime
+  registerEnd     DateTime
+  gameStart       DateTime
+  gameEnd         DateTime
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  game            Game     @relation(fields: [gameId], references: [id])
+  registrations   PlayerRegistration[]
+  gameSessions    GameSession[]
+}
+
+model Player {
+  id            Int        @id @default(autoincrement())
+  name          String?
+  email         String     @unique
+  phone         String?    @unique
+  password      String 
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  registrations PlayerRegistration[]
+  gameSessions  GameSession[]
+}
+
+model PlayerRegistration {
+  id        Int      @id @default(autoincrement())
+  playerId  Int
+  productId Int
+  createdAt DateTime @default(now())
+  player    Player   @relation(fields: [playerId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+  
+  @@unique([playerId, productId])
+}
+
+model GameSession {
+  id        Int      @id @default(autoincrement())
+  playerId  Int
+  productId Int
+  score     Int?
+  completed Boolean  @default(false)
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  player    Player   @relation(fields: [playerId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
 }
